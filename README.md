@@ -34,6 +34,20 @@ At unchanged unit economics, **108,109 completed orders** cover fixed costs. At 
 
 Undefined ratios are returned as JSON null. Zero orders still incur fixed costs and leave per-order promotion and commission thresholds undefined. At zero basket value, a commission rate cannot change revenue. With positive fixed costs and nonpositive unit contribution, the volume threshold is “Not achievable”. With zero fixed costs the minimum break-even volume is zero, including when taking additional orders would generate losses. Negative promotion ceilings and commission thresholds outside 0–100% retain their calculated values with explanatory notes.
 
+## Commercial scenarios and sensitivity
+
+The upside and downside apply additive adjustments to the current base. The upside adds AED 5 to the basket and 10,000 completed orders, and reduces delivery and promotion costs by AED 1 each per order. The downside reverses all four changes. Both keep commission, delivery fee, processing rate, other variable cost and fixed costs at their base settings. These hypothetical combinations illustrate how basket size, volume and cost discipline interact.
+
+| Monthly scenario | Completed orders | Contribution per order (AED) | Operating profit (AED) | Profit change vs base (AED) | Break-even orders |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Base | 100,000 | 4.625 | −37,500 | 0 | 108,109 |
+| Upside | 110,000 | 7.750 | 352,500 | +390,000 | 64,517 |
+| Downside | 90,000 | 1.500 | −365,000 | −327,500 | 333,334 |
+
+`outputs/scenarios.json` records every driver, result and difference. Absolute changes are signed differences in original units. Rate differences use fractions (0.01 equals one percentage point). Relative changes divide by the magnitude of the base and are omitted for a zero base, a sign reversal or an undefined threshold.
+
+The [contribution heatmap](reports/figures/contribution_per_order.png) and [operating profit heatmap](reports/figures/monthly_operating_profit.png) vary commission and delivery cost while holding the remaining base inputs fixed. The outlined cell marks the base combination. At 25% commission, moving delivery cost from AED 12 to AED 10 brings monthly operating profit from −AED 37,500 to AED 162,500 at the same volume. All 25 combinations are saved in `outputs/sensitivity.csv`.
+
 ## Run on Windows
 
 From the repository root with Python 3.12.x available:
@@ -43,6 +57,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m src.unit_economics
+.\.venv\Scripts\python.exe -m src.scenarios
+.\.venv\Scripts\python.exe -m src.sensitivity
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 

@@ -10,5 +10,19 @@
     "other_variable_cost_per_order_aed": 1,
     "monthly_orders": 100000,
     "monthly_fixed_costs_aed": 500000
+  },
+  "scenario_adjustments": {
+    "upside": {
+      "average_order_value_aed": 5,
+      "monthly_orders": 10000,
+      "delivery_cost_per_order_aed": -1,
+      "platform_promotion_per_order_aed": -1
+    },
+    "downside": {
+      "average_order_value_aed": -5,
+      "monthly_orders": -10000,
+      "delivery_cost_per_order_aed": 1,
+      "platform_promotion_per_order_aed": 1
+    }
   }
 }

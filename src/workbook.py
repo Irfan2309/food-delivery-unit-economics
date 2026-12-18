@@ -1,6 +1,7 @@
 """Generate the interactive, hypothetical monthly marketplace operating model."""
 
 import csv
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -159,6 +160,8 @@ def build_workbook(
         pending = Path(tmp.name)
     try:
         with xlsxwriter.Workbook(pending) as book:
+            # Preserve the original demo's document timestamp for reproducible exports.
+            book.set_properties({"created": datetime(2026, 12, 18, 21, 2, 8)})
             book.set_calc_mode("auto")
             sheets = {name: book.add_worksheet(name) for name in SHEETS}
             dash, inputs, pnl, sc, sens, bench = sheets.values()

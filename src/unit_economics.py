@@ -143,9 +143,13 @@ def calculate(a: Assumptions) -> Results:
     )
 
 
-if __name__ == "__main__":
-    metrics = json.dumps(asdict(calculate(load_base())), default=str, indent=2)
-    output = ROOT / "outputs" / "base_metrics.json"
+def write_base_metrics(result: Results, output: Path) -> None:
+    metrics = json.dumps(asdict(result), default=str, indent=2)
     output.parent.mkdir(exist_ok=True)
     output.write_text(metrics + "\n", encoding="utf-8")
-    print(metrics)
+
+
+if __name__ == "__main__":
+    output = ROOT / "outputs" / "base_metrics.json"
+    write_base_metrics(calculate(load_base()), output)
+    print(output.read_text(encoding="utf-8"))

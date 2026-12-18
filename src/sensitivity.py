@@ -112,13 +112,16 @@ def save_figures(matrix: list[list[Cell]], base: Assumptions, directory: Path) -
         fig.savefig(directory / f"{metric}.png", dpi=150)
 
 
-if __name__ == "__main__":
-    base = load_base()
-    matrix = sensitivity(base)
-    output = ROOT / "outputs" / "sensitivity.csv"
+def write_matrix(matrix: list[list[Cell]], output: Path) -> None:
     output.parent.mkdir(exist_ok=True)
     with output.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
         writer.writerow([field.name for field in fields(Cell)])
         writer.writerows(astuple(cell) for row in matrix for cell in row)
+
+
+if __name__ == "__main__":
+    base = load_base()
+    matrix = sensitivity(base)
+    write_matrix(matrix, ROOT / "outputs" / "sensitivity.csv")
     save_figures(matrix, base, ROOT / "reports" / "figures")

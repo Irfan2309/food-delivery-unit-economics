@@ -68,15 +68,18 @@ def run_scenarios(
     return cases
 
 
-if __name__ == "__main__":
-    scenarios = run_scenarios()
-    output = ROOT / "outputs" / "scenarios.json"
+def write_scenarios(scenarios: dict[str, Scenario], output: Path) -> None:
     output.parent.mkdir(exist_ok=True)
     output.write_text(
         json.dumps({k: asdict(v) for k, v in scenarios.items()}, default=str, indent=2)
         + "\n",
         encoding="utf-8",
     )
+
+
+if __name__ == "__main__":
+    scenarios = run_scenarios()
+    write_scenarios(scenarios, ROOT / "outputs" / "scenarios.json")
     for name, case in scenarios.items():
         print(
             f"{name}: {case.results.monthly_operating_profit:,.2f} AED monthly operating profit"

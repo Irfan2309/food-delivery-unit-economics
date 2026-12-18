@@ -1,7 +1,5 @@
 # Food Delivery Unit Economics Simulator
 
-An independent portfolio project by Irfanuddin Syed. It has no affiliation with talabat or Delivery Hero.
-
 ## Business question
 
 Can a marketplace cover its monthly operating costs when each completed order earns a commission and delivery fee? The Python engine links basket size, merchant commission, fulfillment, payments and promotions to contribution and break-even volume.

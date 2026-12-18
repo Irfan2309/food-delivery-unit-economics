@@ -1,0 +1,13 @@
+# Benchmark provenance
+
+Each observation in [public_financials.csv](public_financials.csv) identifies its period, currency, unit and source table. Values are manually transcribed at the publisher's precision. Percent values use percentage points of scale (6.5 means 6.5%). The model reads only its hypothetical AED assumptions.
+
+| Coverage | Value table and original definitions |
+| --- | --- |
+| talabat FY2025 | The [corporate release](https://corporate.talabat.com/news/corporate-website-news-item-10/) covers both Q4 and FY. The [annual report, printed p. 17](https://ir.talabat.com/wp-content/uploads/2026/03/20260331_talabat-Annual-Report-2025-En-Interactive.pdf#page=18) gives full-year pro forma results excluding instashop. The Financial Review explains GMV and management revenue, and the Glossary gives the APM definitions. Use the GMV row for the level and the cFX row only for constant-currency growth. |
+| talabat Q3 2026 | The [corporate release](https://corporate.talabat.com/news/corporate-website-news-item-33/) covers Q3 and nine months. Use the Q3 column in the [press release, p. 3](https://ir.talabat.com/wp-content/uploads/2026/11/20261113_talabat-Q326-Results-Press-Release-En.pdf#page=3), including instashop. See footnotes 9–10 and the [presentation glossary, slide 21](https://ir.talabat.com/wp-content/uploads/2026/11/20261113_talabat-Q3-2026-results-presentation-En.pdf#page=21) for GMV, revenue and adjusted EBITDA definitions. |
+| Delivery Hero FY2025 | The [IR website](https://ir.deliveryhero.com/) publishes the [annual report](https://ir.deliveryhero.com/media/document/51222150-5c1c-46db-977b-a078706cccdf/assets/DE000A2E4K43-JA-2025-EQ-E-00.pdf?disposition=inline#page=4). Use the Group table on printed p. 4 and the management performance indicator definitions on p. 77, footnotes 2–4. The segment revenue definition incorporates gross/net presentation reconciliations and voucher adjustments. |
+
+These are group-level disclosures covering multiple activities, currencies and reporting scopes. The source tables used here omit absolute completed-order counts. No order volumes were inferred. Revenue divided by GMV includes multiple revenue streams and cannot identify a restaurant contract rate. Adjusted EBITDA and its GMV-based margin have different cost definitions and denominators from modeled operating profit and contribution margin.
+
+Run `scripts/download_sources.py` with the project interpreter to retrieve the four PDFs. Beside each PDF, a JSON receipt records the official URL, local filename, UTC retrieval date and SHA-256 digest. A repeat run checks the digest before reusing a file. All four downloads and cache hits were verified on 2026-12-18.

@@ -1,0 +1,14 @@
+{
+  "status": "Hypothetical inputs for one month of completed orders. All monetary amounts in AED, excluding VAT and other taxes.",
+  "base": {
+    "average_order_value_aed": 65,
+    "restaurant_commission_rate": 0.25,
+    "customer_delivery_fee_aed": 7,
+    "delivery_cost_per_order_aed": 12,
+    "platform_promotion_per_order_aed": 4,
+    "payment_processing_rate": 0.025,
+    "other_variable_cost_per_order_aed": 1,
+    "monthly_orders": 100000,
+    "monthly_fixed_costs_aed": 500000
+  }
+}

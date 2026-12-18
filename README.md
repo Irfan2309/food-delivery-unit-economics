@@ -48,6 +48,8 @@ The [contribution heatmap](reports/figures/contribution_per_order.png) and [oper
 
 ## Run on Windows
 
+Open the [interactive Excel workbook](outputs/unit_economics.xlsx) on the Dashboard tab. Blue cells on Inputs control the base month. On Scenarios, edit the blue changes to compare alternative baskets, volumes, delivery costs and promotions. The sensitivity outline follows the base commission and delivery cost when they fall on the displayed axes. The Benchmarks tab links to the original disclosures.
+
 From the repository root with Python 3.12.x available:
 
 ```powershell
@@ -57,6 +59,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m src.unit_economics
 .\.venv\Scripts\python.exe -m src.scenarios
 .\.venv\Scripts\python.exe -m src.sensitivity
+.\.venv\Scripts\python.exe -m src.workbook
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 

@@ -1,5 +1,7 @@
 # Food Delivery Unit Economics Simulator
 
+An independent portfolio project unaffiliated with talabat or Delivery Hero. Explore the [interactive Excel workbook](outputs/unit_economics.xlsx) or read the [one-page executive review](reports/executive_summary.md).
+
 ## Business question
 
 Can a marketplace cover its monthly operating costs when each completed order earns a commission and delivery fee? The Python engine links basket size, merchant commission, fulfillment, payments and promotions to contribution and break-even volume.
@@ -46,6 +48,16 @@ The upside and downside apply additive adjustments to the current base. The upsi
 
 The [contribution heatmap](reports/figures/contribution_per_order.png) and [operating profit heatmap](reports/figures/monthly_operating_profit.png) vary commission and delivery cost while holding the remaining base inputs fixed. The outlined cell marks the base combination. At 25% commission, moving delivery cost from AED 12 to AED 10 brings monthly operating profit from −AED 37,500 to AED 162,500 at the same volume. All 25 combinations are saved in `outputs/sensitivity.csv`.
 
+## Commercial recommendations
+
+- Test a promotion budget against the AED 3.625 per-order break-even ceiling. Track repeat orders to check whether a lower subsidy changes volume.
+- Pilot delivery batching in a limited zone. The modeled AED 10 fulfillment case covers fixed costs at the base commission and volume; monitor delivery times alongside cost.
+- Evaluate the break-even commission with a small merchant cohort before considering broader changes. Monitor retention and assortment because the model holds merchant participation constant.
+
+**Python-generated chart preview.** Each bar shows monthly operating profit after fixed costs under one set of hypothetical drivers.
+
+![Monthly operating profit for the base, upside and downside cases](reports/figures/scenario_profit.png)
+
 ## Run on Windows
 
 Open the [interactive Excel workbook](outputs/unit_economics.xlsx) on the Dashboard tab. Blue cells on Inputs control the base month. On Scenarios, edit the blue changes to compare alternative baskets, volumes, delivery costs and promotions. The sensitivity outline follows the base commission and delivery cost when they fall on the displayed axes. The Benchmarks tab links to the original disclosures.
@@ -56,10 +68,7 @@ From the repository root with Python 3.12.x available:
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m src.unit_economics
-.\.venv\Scripts\python.exe -m src.scenarios
-.\.venv\Scripts\python.exe -m src.sensitivity
-.\.venv\Scripts\python.exe -m src.workbook
+.\.venv\Scripts\python.exe main.py
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
@@ -70,6 +79,8 @@ The model and tests run offline after installation. To retrieve the original pub
 ```
 
 ## Structure and sources
+
+- `main.py` regenerates the workbook, three numerical exports in `outputs/`, the executive review and three figures in `reports/`. A clean local checkout reproduced all eight files byte-for-byte with the same Python environment.
 
 - `config/` contains the hypothetical assumptions. `src/unit_economics.py` validates the inputs and calculates the monthly model.
 - `tests/` checks arithmetic, boundary conditions, and downloader behavior.
